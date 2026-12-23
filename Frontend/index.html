@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0E9384" />
+  <meta name="description" content="ACMS Dashboard" />
+  <title>ACMS Dashboard</title>
+
+  <!-- External Libraries -->
+  <!-- Puck.js Bluetooth lib -->
+  <script src="https://www.puck-js.com/puck.js"></script>
+
+  <!-- CanvasJS -->
+  <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+
+  <!-- THREE.js (3D Cube) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      if (typeof window.Puck === 'undefined') {
+        console.error('Failed to load Puck.js library');
+      } else {
+        console.log('Puck.js loaded successfully');
+      }
+    });
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

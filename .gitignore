@@ -1,0 +1,39 @@
+# Secrets
+.env
+.env.*
+!.env.example
+google-services.json
+google-services (*).json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+firebase_credentials*
+*Keys*/
+*Keys*.zip
+*.jks
+*.keystore
+local.properties
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ML training (ml/data, ml/metrics.json and Backend/models/*.npz stay tracked)
+ml/.venv/
+ml/__pycache__/
+
+# Node
+node_modules/
+dist/
+
+# Android / Gradle
+.gradle/
+build/
+*.apk
+*.aab
+
+# Editors and OS
+.idea/
+.DS_Store

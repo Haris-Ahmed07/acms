@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+/* Optional reset to ensure no default padding/margin */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* App Container for responsiveness */
+.app-container {
+  @apply w-full px-2 md:px-4 max-w-[1280px] mx-auto flex flex-col items-center;
+}
+
+/* Card Style */
+.card {
+  @apply p-6 max-w-full m-4 bg-gray-800 rounded-lg shadow-md;
+}
+
+/* Logo Spin Animation */
+@keyframes spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+@media (max-width: 768px) {
+  /* For tablets and smaller screens */
+  .app-container {
+    @apply px-2;
+  }
+
+  #root, body {
+    @apply p-4;
+  }
+}
+
+@media (max-width: 480px) {
+  /* For smaller mobile screens */
+  .app-container {
+    @apply px-1;
+  }
+}

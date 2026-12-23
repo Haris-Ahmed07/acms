@@ -1,0 +1,20 @@
+rules_version = '2';
+
+// Demo-level rules. The sensor-data read rule lets any client read any child's data.
+// It is not safe for real data. Add Firebase Auth and per-user rules first.
+// Starting point. The backend uses the Admin SDK and ignores these rules.
+// The Caregiver app has no Firebase Auth login, so rules cannot tell users apart.
+// Test in the Firebase Rules Playground before you deploy.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // One block for every collection. Clients may only read `{username}_sensor_data` and
+    // `{username}_alerts`. The backend writes both, so no client may write.
+    // `users` (password hashes) and `fcm_tokens` do not match, so clients can neither read
+    // nor write them. The backend uses the Admin SDK and ignores these rules.
+    match /{collection}/{doc} {
+      allow read: if collection.matches('.+_(sensor_data|alerts)');
+      allow write: if false;
+    }
+  }
+}

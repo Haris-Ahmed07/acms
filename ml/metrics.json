@@ -1,0 +1,20 @@
+{
+  "accuracy": 0.9814814814814815,
+  "precision": 0.9814814814814815,
+  "recall": 0.9814814814814815,
+  "f1": 0.9814814814814815,
+  "confusion_matrix": {
+    "tn": 53,
+    "fp": 1,
+    "fn": 1,
+    "tp": 53
+  },
+  "split_sequences": {
+    "train": 488,
+    "val": 104,
+    "test": 108
+  },
+  "window": 30,
+  "threshold": 0.5,
+  "data": "synthetic"
+}

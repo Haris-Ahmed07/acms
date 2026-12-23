@@ -1,0 +1,61 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  apks:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+      BACKEND_URL: ${{ vars.BACKEND_URL }}
+      WEB_APP_URL: ${{ vars.WEB_APP_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Write google-services.json
+        env:
+          GOOGLE_SERVICES_B64: ${{ secrets.CAREGIVER_GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_B64" ]; then
+            echo "::error::Repository secret CAREGIVER_GOOGLE_SERVICES_JSON is missing. Add the base64 of google-services.json."
+            exit 1
+          fi
+          echo "$GOOGLE_SERVICES_B64" | base64 -d > ACMS_Caregiver_App/app/google-services.json
+
+      - name: Build Caregiver APK
+        working-directory: ACMS_Caregiver_App
+        run: |
+          chmod +x gradlew
+          ARGS=()
+          if [ -n "$BACKEND_URL" ]; then ARGS+=("-PbackendUrl=$BACKEND_URL"); fi
+          ./gradlew --no-daemon assembleDebug "${ARGS[@]}"
+
+      - name: Build Connect APK
+        working-directory: ACMS_Connect_App
+        run: |
+          chmod +x gradlew
+          ARGS=()
+          if [ -n "$WEB_APP_URL" ]; then ARGS+=("-PwebAppUrl=$WEB_APP_URL"); fi
+          ./gradlew --no-daemon assembleDebug "${ARGS[@]}"
+
+      - name: Name the APKs
+        run: |
+          mkdir dist-apk
+          cp ACMS_Caregiver_App/app/build/outputs/apk/debug/app-debug.apk "dist-apk/ACMS-Caregiver-${TAG}.apk"
+          cp ACMS_Connect_App/app/build/outputs/apk/debug/app-debug.apk "dist-apk/ACMS-Connect-${TAG}.apk"
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist-apk/*.apk
+          generate_release_notes: true

@@ -1,0 +1,30 @@
+# Android Studio/Gradle
+*.iml
+.gradle/
+.idea/
+local.properties
+*.log
+
+# Android
+*.apk
+*.ap_
+*.aab
+
+# Google Services
+google-services.json
+google-services (1).json
+
+# Generated files
+/build/
+/bin/
+/gen/
+/out/
+.captures/
+.externalNativeBuild/
+.cxx/
+
+# Gradle Wrapper
+!gradle-wrapper.jar
+
+# macOS
+.DS_Store
